@@ -130,7 +130,18 @@ export function App() {
         />
       )}
 
-      <div className="container">
+      <motion.div
+        className="container"
+        animate={
+          prefersReduced
+            ? undefined
+            : activeProject
+              ? { scale: 0.982, opacity: 0.82 }
+              : { scale: 1, opacity: 1 }
+        }
+        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformOrigin: 'center top', willChange: 'transform, opacity' }}
+      >
         <Header
           locale={locale}
           onToggleLocale={handleToggleLocale}
@@ -163,7 +174,7 @@ export function App() {
 
           <ContactSection locale={locale} onShowToast={showToast} />
         </main>
-      </div>
+      </motion.div>
 
       <ProjectDetailDrawer
         project={activeProject}

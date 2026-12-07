@@ -87,13 +87,20 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                         <motion.div
                           className="disclosure-panel"
                           initial={
-                            prefersReduced ? false : { opacity: 0, height: 0 }
+                            prefersReduced
+                              ? false
+                              : { opacity: 0, height: 0, y: -6 }
                           }
-                          animate={{ opacity: 1, height: 'auto' }}
+                          animate={{ opacity: 1, height: 'auto', y: 0 }}
                           exit={
-                            prefersReduced ? undefined : { opacity: 0, height: 0 }
+                            prefersReduced
+                              ? undefined
+                              : { opacity: 0, height: 0, y: -4 }
                           }
-                          transition={{ duration: 0.24, ease: EASE_OUT }}
+                          transition={{
+                            duration: 0.38,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
                         >
                           <ul className="disclosure-list">
                             {entry.details.map((bullet, bIdx) => (

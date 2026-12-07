@@ -20,18 +20,18 @@ interface ProjectDetailDrawerProps {
   onSelectProject: (projectId: string) => void;
 }
 
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DRAWER_SPRING = {
   type: 'spring' as const,
-  stiffness: 310,
-  damping: 33,
-  mass: 0.88,
+  stiffness: 200,
+  damping: 28,
+  mass: 1.05,
 };
 const LIGHTBOX_SPRING = {
   type: 'spring' as const,
-  stiffness: 340,
-  damping: 30,
-  mass: 0.8,
+  stiffness: 240,
+  damping: 26,
+  mass: 0.9,
 };
 
 export function ProjectDetailDrawer({
@@ -251,7 +251,19 @@ export function ProjectDetailDrawer({
 
                       <div className="drawer-metrics">
                         {project.featuredMetrics.map((m, i) => (
-                          <div className="drawer-metric-card" key={i}>
+                          <motion.div
+                            className="drawer-metric-card"
+                            key={i}
+                            initial={
+                              prefersReduced ? false : { opacity: 0, y: 14 }
+                            }
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: 0.36,
+                              delay: 0.08 + i * 0.06,
+                              ease: EASE_OUT,
+                            }}
+                          >
                             <div className="drawer-metric-val">
                               {pickText(m.value, locale)}
                             </div>
@@ -263,7 +275,7 @@ export function ProjectDetailDrawer({
                                 {pickText(m.delta, locale)}
                               </div>
                             )}
-                          </div>
+                          </motion.div>
                         ))}
                       </div>
 

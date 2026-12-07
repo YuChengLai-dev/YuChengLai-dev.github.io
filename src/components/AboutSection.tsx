@@ -217,15 +217,20 @@ export function AboutSection({ locale, onOpenProject }: AboutSectionProps) {
                           <motion.div
                             className="about-trait-story"
                             initial={
-                              prefersReduced ? false : { opacity: 0, height: 0 }
+                              prefersReduced
+                                ? false
+                                : { opacity: 0, height: 0, y: -6 }
                             }
-                            animate={{ opacity: 1, height: 'auto' }}
+                            animate={{ opacity: 1, height: 'auto', y: 0 }}
                             exit={
                               prefersReduced
                                 ? undefined
-                                : { opacity: 0, height: 0 }
+                                : { opacity: 0, height: 0, y: -4 }
                             }
-                            transition={{ duration: 0.22, ease: EASE_OUT }}
+                            transition={{
+                              duration: 0.36,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
                           >
                             {pickText(trait.story, locale)}
                           </motion.div>
