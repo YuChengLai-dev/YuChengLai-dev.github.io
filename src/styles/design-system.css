@@ -1524,6 +1524,7 @@ a:focus-visible,
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .drawer-head {

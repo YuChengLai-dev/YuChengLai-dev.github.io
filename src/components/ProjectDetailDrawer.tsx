@@ -21,6 +21,18 @@ interface ProjectDetailDrawerProps {
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const DRAWER_SPRING = {
+  type: 'spring' as const,
+  stiffness: 310,
+  damping: 33,
+  mass: 0.88,
+};
+const LIGHTBOX_SPRING = {
+  type: 'spring' as const,
+  stiffness: 340,
+  damping: 30,
+  mass: 0.8,
+};
 
 export function ProjectDetailDrawer({
   project,
@@ -99,7 +111,7 @@ export function ProjectDetailDrawer({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.26, ease: EASE_OUT }}
               onClick={onClose}
             />
 
@@ -109,10 +121,22 @@ export function ProjectDetailDrawer({
               role="dialog"
               aria-modal="true"
               aria-label={pickText(project.title, locale)}
-              initial={prefersReduced ? { opacity: 0 } : { x: '104%' }}
-              animate={prefersReduced ? { opacity: 1 } : { x: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { x: '104%' }}
-              transition={{ duration: 0.34, ease: EASE_OUT }}
+              initial={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { x: '100%', opacity: 0.65, scale: 0.985 }
+              }
+              animate={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { x: 0, opacity: 1, scale: 1 }
+              }
+              exit={
+                prefersReduced
+                  ? { opacity: 0 }
+                  : { x: '102%', opacity: 0.5, scale: 0.985 }
+              }
+              transition={prefersReduced ? { duration: 0.12 } : DRAWER_SPRING}
             >
               <div className="drawer-head">
                 <span className="rail-code">
@@ -154,23 +178,33 @@ export function ProjectDetailDrawer({
               </div>
 
               <div className="drawer-body">
-                <h3 className="drawer-title">
-                  {pickText(project.title, locale)}
-                </h3>
-                <div className="drawer-period">
-                  <span>{pickText(project.period, locale)}</span>
-                  {project.repoUrl && (
-                    <a
-                      className="drawer-repo-link"
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{pickText(UI_COPY.drawer.openRepo, locale)}</span>
-                      <ExternalLink size={12} strokeWidth={1.7} />
-                    </a>
-                  )}
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={project.id}
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: EASE_OUT }}
+                  >
+                    <h3 className="drawer-title">
+                      {pickText(project.title, locale)}
+                    </h3>
+                    <div className="drawer-period">
+                      <span>{pickText(project.period, locale)}</span>
+                      {project.repoUrl && (
+                        <a
+                          className="drawer-repo-link"
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>{pickText(UI_COPY.drawer.openRepo, locale)}</span>
+                          <ExternalLink size={12} strokeWidth={1.7} />
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
 
                 {/* 4 Interactive Sub-Tabs */}
                 <div className="drawer-tabs" role="tablist">
@@ -520,10 +554,20 @@ export function ProjectDetailDrawer({
                 >
                   <X className="icon" strokeWidth={1.6} />
                 </button>
-                <img
+                <motion.img
                   className="lightbox-img"
                   src={lightboxVisual.src}
                   alt={pickText(lightboxVisual.title, locale)}
+                  initial={
+                    prefersReduced ? false : { opacity: 0, scale: 0.93, y: 12 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={
+                    prefersReduced
+                      ? undefined
+                      : { opacity: 0, scale: 0.95, y: 8 }
+                  }
+                  transition={prefersReduced ? { duration: 0.12 } : LIGHTBOX_SPRING}
                   onClick={(e) => e.stopPropagation()}
                 />
                 <div className="lightbox-caption">

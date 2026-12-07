@@ -282,10 +282,24 @@ export function ProjectsSection({
                 >
                   <X className="icon" strokeWidth={1.6} />
                 </button>
-                <img
+                <motion.img
                   className="lightbox-img"
                   src={lightboxItem.visual.src}
                   alt={pickText(lightboxItem.visual.title, locale)}
+                  initial={
+                    prefersReduced ? false : { opacity: 0, scale: 0.93, y: 12 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={
+                    prefersReduced
+                      ? undefined
+                      : { opacity: 0, scale: 0.95, y: 8 }
+                  }
+                  transition={
+                    prefersReduced
+                      ? { duration: 0.12 }
+                      : { type: 'spring', stiffness: 340, damping: 30, mass: 0.8 }
+                  }
                   onClick={(e) => e.stopPropagation()}
                 />
                 <div
