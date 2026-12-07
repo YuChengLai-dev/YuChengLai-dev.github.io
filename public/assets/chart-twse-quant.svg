@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="TWSE 100 Stocks Quantitative Research and Outlier Audit Visual">
+  <defs>
+    <pattern id="dots4" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#292c28" fill-opacity="0.09" />
+    </pattern>
+    <radialGradient id="g4" cx="50%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#a8b9b5" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#f6f5f2" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="#f6f5f2" />
+  <rect width="960" height="600" fill="url(#dots4)" />
+  <rect width="960" height="600" fill="url(#g4)" />
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="IBM Plex Mono, monospace" font-size="12" fill="#739991" letter-spacing="1.2">PRJ-04 / EMPIRICAL MARKET AUDIT · 100 TWSE STOCKS × 3 YEARS</text>
+  <text x="44" y="78" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="#292c28">台股 100 檔常態檢定、跨期 OLS 與 KMeans 異常值排查</text>
+  <line x1="44" y1="96" x2="916" y2="96" stroke="#686963" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Panel 1: Fat-Tail Distribution (Jarque-Bera) -->
+  <rect x="44" y="124" width="276" height="436" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.28" />
+  <text x="64" y="154" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">01 · JARQUE-BERA TEST</text>
+  <text x="64" y="180" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">30 日滾動厚尾實證</text>
+
+  <!-- Chart area -->
+  <line x1="64" y1="352" x2="300" y2="352" stroke="#686963" stroke-width="1.2" />
+  <!-- Gaussian dashed -->
+  <path d="M 70 350 C 110 350, 144 260, 182 260 C 220 260, 254 350, 294 350" fill="none" stroke="#a3a7ad" stroke-width="2" stroke-dasharray="5 4" />
+  <!-- Empirical leptokurtic fat-tail -->
+  <path d="M 66 340 C 122 336, 160 296, 182 212 C 204 296, 242 336, 298 340" fill="#739991" fill-opacity="0.16" stroke="#739991" stroke-width="2.6" />
+  <text x="182" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#292c28">High Kurtosis</text>
+  <text x="266" y="328" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#739991">Fat Tail</text>
+
+  <!-- Legend -->
+  <line x1="68" y1="378" x2="90" y2="378" stroke="#739991" stroke-width="2.5" />
+  <text x="98" y="382" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#292c28">實證台股報酬分配</text>
+  <line x1="68" y1="400" x2="90" y2="400" stroke="#a3a7ad" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="98" y="404" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#686963">理論常態分配（Gaussian）</text>
+
+  <rect x="64" y="434" width="236" height="104" rx="10" fill="#eae8e5" fill-opacity="0.7" />
+  <text x="80" y="472" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="600" fill="#739991">98 / 100</text>
+  <text x="80" y="498" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#292c28">檔個股顯著拒絕常態分布</text>
+  <text x="80" y="520" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#686963">證明風控模型不可輕率假設常態</text>
+
+  <!-- Panel 2: In-Sample vs OOS OLS -->
+  <rect x="342" y="124" width="276" height="436" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.28" />
+  <text x="362" y="154" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">02 · MULTI-FACTOR OLS</text>
+  <text x="362" y="180" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">同期 vs. 跨期顯著性對照</text>
+
+  <!-- Table headers -->
+  <text x="362" y="218" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">FACTOR</text>
+  <text x="488" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">同期</text>
+  <text x="564" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">跨期 OOS</text>
+  <line x1="362" y1="228" x2="598" y2="228" stroke="#686963" stroke-opacity="0.25" />
+
+  <!-- Row 1: Market Beta (Winner) -->
+  <rect x="362" y="240" width="236" height="48" rx="8" fill="#739991" fill-opacity="0.16" stroke="#739991" stroke-opacity="0.45" />
+  <text x="374" y="269" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#292c28">Market Beta</text>
+  <text x="488" y="269" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#292c28">顯著 ✓</text>
+  <text x="564" y="269" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#739991">p=0.018 ✓</text>
+
+  <!-- Row 2: Volatility -->
+  <rect x="362" y="298" width="236" height="42" rx="8" fill="#eae8e5" fill-opacity="0.45" />
+  <text x="374" y="324" font-family="Noto Sans TC, sans-serif" font-size="13" fill="#686963">滾動波動率</text>
+  <text x="488" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">同期顯著</text>
+  <text x="564" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a7ad">未通過 ✕</text>
+
+  <!-- Row 3: Higher Moments -->
+  <rect x="362" y="350" width="236" height="42" rx="8" fill="#eae8e5" fill-opacity="0.45" />
+  <text x="374" y="376" font-family="Noto Sans TC, sans-serif" font-size="13" fill="#686963">偏態 / 峰態</text>
+  <text x="488" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">同期相關</text>
+  <text x="564" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a7ad">未通過 ✕</text>
+
+  <rect x="362" y="434" width="236" height="104" rx="10" fill="#eae8e5" fill-opacity="0.7" />
+  <text x="378" y="472" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="#292c28">p = 0.018</text>
+  <text x="378" y="498" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#292c28">統計顯著 ≠ 具備預測力</text>
+  <text x="378" y="520" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#686963">嚴守樣本外跨期驗證與防前視偏誤</text>
+
+  <!-- Panel 3: KMeans Outlier Forensics -->
+  <rect x="640" y="124" width="276" height="436" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.28" />
+  <text x="660" y="154" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">03 · KMEANS OUTLIER AUDIT</text>
+  <text x="660" y="180" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">異常群心回溯排查</text>
+
+  <!-- Scatter plot -->
+  <line x1="664" y1="382" x2="894" y2="382" stroke="#686963" stroke-width="1.2" />
+  <line x1="664" y1="210" x2="664" y2="382" stroke="#686963" stroke-width="1.2" />
+  <text x="672" y="220" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#686963">Return %</text>
+
+  <!-- Normal cluster dots -->
+  <g fill="#739991" fill-opacity="0.7">
+    <circle cx="694" cy="356" r="4" /><circle cx="710" cy="346" r="4" /><circle cx="722" cy="362" r="4" />
+    <circle cx="734" cy="342" r="4" /><circle cx="748" cy="354" r="4" /><circle cx="704" cy="366" r="4" />
+    <circle cx="762" cy="348" r="4" /><circle cx="776" cy="336" r="4" /><circle cx="788" cy="352" r="4" />
+    <circle cx="802" cy="340" r="4" /><circle cx="816" cy="346" r="4" /><circle cx="828" cy="332" r="4" />
+    <circle cx="742" cy="328" r="4" /><circle cx="768" cy="322" r="4" /><circle cx="792" cy="326" r="4" />
+  </g>
+  <rect x="684" y="314" width="156" height="60" rx="10" fill="none" stroke="#739991" stroke-dasharray="4 3" />
+  <text x="762" y="398" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#686963">98 Regular Constituents</text>
+
+  <!-- 2 Extreme Outliers -->
+  <circle cx="848" cy="236" r="7" fill="#292c28" />
+  <circle cx="868" cy="224" r="7" fill="#292c28" />
+  <circle cx="858" cy="230" r="24" fill="none" stroke="#292c28" stroke-width="1.5" stroke-dasharray="3 3" />
+  <rect x="686" y="218" width="144" height="38" rx="8" fill="#292c28" />
+  <text x="758" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#ffffff">&gt;300% Cluster Alert</text>
+  <text x="758" y="249" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="10" fill="#eae8e5">2 檔極端暴漲股主導</text>
+
+  <rect x="660" y="434" width="236" height="104" rx="10" fill="#eae8e5" fill-opacity="0.7" />
+  <text x="676" y="472" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="600" fill="#292c28">2 Outliers</text>
+  <text x="676" y="498" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#292c28">前置缺漏與極端值防錯</text>
+  <text x="676" y="520" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#686963">將異常檢核直接內建於分析程式</text>
+</svg>
