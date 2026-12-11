@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import {
+  CERTIFICATIONS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
@@ -16,6 +17,7 @@ interface CommandPaletteProps {
   locale: Locale;
   onClose: () => void;
   onOpenProject: (projectId: string) => void;
+  onOpenCert: (certId: string) => void;
   onToggleLocale: () => void;
   onShowToast: (msg: string) => void;
 }
@@ -33,6 +35,7 @@ export function CommandPalette({
   locale,
   onClose,
   onOpenProject,
+  onOpenCert,
   onToggleLocale,
   onShowToast,
 }: CommandPaletteProps) {
@@ -74,6 +77,36 @@ export function CommandPalette({
       keywords: `${s.title.zh} ${s.title.en} ${s.stackSummary}`.toLowerCase(),
       action: () => {
         window.location.hash = '#skills';
+      },
+    }));
+
+    const certItems: SearchEntry[] = CERTIFICATIONS.map((c) => ({
+      id: `c-${c.id}`,
+      type: c.code,
+      title: `${pickText(c.issuer, locale)} · ${pickText(c.title, locale)}`,
+      keywords: [
+        c.code,
+        c.issuer.zh,
+        c.issuer.en,
+        c.title.zh,
+        c.title.en,
+        c.summary.zh,
+        c.summary.en,
+        ...c.keywords,
+      ]
+        .join(' ')
+        .toLowerCase(),
+      action: () => {
+        const el = document.getElementById('certifications');
+        if (el) {
+          el.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        } else {
+          window.location.hash = '#certifications';
+        }
+        onOpenCert(c.id);
       },
     }));
 
@@ -126,8 +159,15 @@ export function CommandPalette({
       },
     };
 
-    return [aboutItem, ...projectItems, ...skillItems, ...expItems, ...quickActions];
-  }, [locale, onOpenProject, onToggleLocale, onShowToast]);
+    return [
+      aboutItem,
+      ...projectItems,
+      ...certItems,
+      ...skillItems,
+      ...expItems,
+      ...quickActions,
+    ];
+  }, [locale, onOpenCert, onOpenProject, onToggleLocale, onShowToast, prefersReduced]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

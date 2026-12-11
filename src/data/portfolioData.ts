@@ -1,5 +1,6 @@
 import type {
   AboutData,
+  CertificationItem,
   Locale,
   LocalizedText,
   ProjectCategory,
@@ -69,6 +70,7 @@ export const UI_COPY = {
     about: { zh: '關於我', en: 'About' },
     experience: { zh: '經歷', en: 'Experience' },
     skills: { zh: '技能', en: 'Skills' },
+    certifications: { zh: '證書', en: 'Certs' },
     projects: { zh: '專案', en: 'Projects' },
     cv: { zh: '履歷', en: 'CV' },
     contact: { zh: '聯絡', en: 'Contact' },
@@ -83,6 +85,40 @@ export const UI_COPY = {
     ctaProjects: { zh: '檢視專案', en: 'View Projects' },
     ctaContact: { zh: '聯繫我', en: 'Contact Me' },
     ctaViewBuild: { zh: '檢視深度解析', en: 'Inspect Case Study' },
+  },
+  heroDeck: {
+    regionLabel: {
+      zh: '首屏建築雕塑與官方 AI 專業認證標本紙疊',
+      en: 'Hero architectural sculpture and official AI credentials folio deck',
+    },
+    coverStatus: {
+      zh: '00 / COVER · 4 項 AI 認證',
+      en: '00 / COVER · 4 CREDENTIALS',
+    },
+    coverOpenAria: {
+      zh: '點擊或左滑翻開 4 項官方 AI 專業認證',
+      en: 'Click or swipe left to browse 4 official AI credentials',
+    },
+    certInspectHint: {
+      zh: '點擊檢視詳情',
+      en: 'Inspect',
+    },
+    prevSlide: {
+      zh: '上一張卡片',
+      en: 'Previous card',
+    },
+    nextSlide: {
+      zh: '下一張卡片',
+      en: 'Next card',
+    },
+    dotCover: {
+      zh: '回到磨砂雕塑封面',
+      en: 'Return to sculpture cover',
+    },
+    dotCertPrefix: {
+      zh: '切換至認證',
+      en: 'Go to credential',
+    },
   },
   sections: {
     about: { zh: '自我介紹', en: 'About Me' },
@@ -133,6 +169,84 @@ export const UI_COPY = {
   skills: {
     relatedLabel: { zh: '關聯專案（點擊開啟詳情）', en: 'Related Case Studies' },
   },
+  credentials: {
+    eyebrow: {
+      zh: 'CERTIFICATIONS & CREDENTIALS',
+      en: 'CERTIFICATIONS & CREDENTIALS',
+    },
+    title: {
+      zh: '官方 AI 專業認證',
+      en: 'Official AI Certifications & Badges',
+    },
+    hint: {
+      zh: '點擊證書或徽章檢視高解析原件、驗證連結與關聯實戰專案',
+      en: 'Click any credential to inspect full artwork, verification links, and related builds',
+    },
+    quantDimmedHint: {
+      zh: '財務量化視角下 AI 認證柔和降調顯示，移入或點擊仍可完整檢視',
+      en: 'Quant Finance view active — AI credentials softly dimmed; hover or click to inspect',
+    },
+    badgeLabel: {
+      zh: 'OFFICIAL BADGE',
+      en: 'OFFICIAL BADGE',
+    },
+    badgeShort: {
+      zh: 'BADGE',
+      en: 'BADGE',
+    },
+    badgeLabelFull: {
+      zh: '官方完課認證徽章',
+      en: 'Official Completion Badge',
+    },
+    badgeTagShort: {
+      zh: '官方徽章',
+      en: 'Official Badge',
+    },
+    verifyOfficial: {
+      zh: '官方驗證',
+      en: 'Verify Official',
+    },
+    verifyShort: {
+      zh: '官方驗證',
+      en: 'Verify',
+    },
+    openPdf: {
+      zh: '檢視原始 PDF',
+      en: 'Open Original PDF',
+    },
+    inspectDetail: {
+      zh: '放大檢視',
+      en: 'Inspect',
+    },
+    inspectShort: {
+      zh: '檢視',
+      en: 'Inspect',
+    },
+    recipientLabel: {
+      zh: '受頒者',
+      en: 'Presented to',
+    },
+    issuedLabel: {
+      zh: '發證日期',
+      en: 'Issued',
+    },
+    relatedProjectsLabel: {
+      zh: '關聯實戰專案',
+      en: 'Related Case Studies',
+    },
+    prev: {
+      zh: '上一張',
+      en: 'Prev',
+    },
+    next: {
+      zh: '下一張',
+      en: 'Next',
+    },
+    closeLightbox: {
+      zh: '關閉證書檢視',
+      en: 'Close credential viewer',
+    },
+  },
   contact: {
     copyEmail: { zh: '複製信箱', en: 'Copy' },
     emailCopied: { zh: '已複製 charles20050428@gmail.com', en: 'Copied charles20050428@gmail.com' },
@@ -147,8 +261,8 @@ export const UI_COPY = {
   },
   search: {
     placeholder: {
-      zh: '搜尋專案、技能或經歷（例如：Playwright、夏普、Gephi、分層記憶）…',
-      en: 'Search projects, skills, or experience (e.g., Playwright, Sharpe, Gephi)…',
+      zh: '搜尋專案、技能、認證或經歷（例如：Claude、MCP、Playwright、夏普、Gephi）…',
+      en: 'Search projects, skills, certifications, or experience (e.g., Claude, MCP, Playwright, Sharpe)…',
     },
     empty: {
       zh: '找不到符合條件的項目，請嘗試其他關鍵字。',
@@ -1243,4 +1357,192 @@ export const ABOUT_DATA: AboutData = {
     { label: { zh: '求職面向', en: 'FOCUS' }, value: { zh: 'AI Agent · 量化與數據', en: 'AI Agent · Quant & Data' } },
   ],
 };
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'claude-human-agent-teams',
+    code: 'CRT-01',
+    issuer: {
+      zh: 'Claude Academy',
+      en: 'Claude Academy',
+    },
+    issuerKey: 'claude',
+    title: {
+      zh: '高效人機協作 Agent 團隊建構（Beta）',
+      en: 'Building effective human-agent teams (beta)',
+    },
+    summary: {
+      zh: '完成 Claude Academy 認證課程，聚焦人機協作的 AI Agent 分工邊界、任務委派與驗證護欄設計。',
+      en: 'Completed Claude Academy course on structuring human-agent collaboration boundaries, task delegation, and verification guardrails.',
+    },
+    format: 'certificate',
+    track: 'ai',
+    recipient: 'YuCheng Lai',
+    issuedDate: {
+      zh: '2026.12.11',
+      en: 'Dec 11, 2026',
+    },
+    issuedDateFull: {
+      zh: '2026 年 12 月 11 日',
+      en: 'December 11, 2026',
+    },
+    verifyUrl: 'https://academy.claude.com/verify/1eb9c7f5d27b87170f4495ab855a2925',
+    pdfSrc: './assets/certs/claude-human-agent-teams.pdf',
+    imageSrc: './assets/certs/claude-human-agent-teams.png',
+    imageWidth: 1600,
+    imageHeight: 1172,
+    imageAlt: {
+      zh: 'Claude Academy 完課證書：Building effective human-agent teams (beta)，受頒者 YuCheng Lai',
+      en: 'Claude Academy course completion badge: Building effective human-agent teams (beta), presented to YuCheng Lai',
+    },
+    relatedProjectIds: ['dsh-threads-tools', 'agent-memory-architecture'],
+    keywords: [
+      'claude',
+      'anthropic',
+      'claude academy',
+      'human-agent',
+      'teams',
+      'agent',
+      'beta',
+      'cert',
+      'certification',
+      '證書',
+      '認證',
+      '人機協作',
+    ],
+  },
+  {
+    id: 'claude-mcp-advanced',
+    code: 'CRT-02',
+    issuer: {
+      zh: 'Claude Academy',
+      en: 'Claude Academy',
+    },
+    issuerKey: 'claude',
+    title: {
+      zh: 'Model Context Protocol（MCP）進階專題',
+      en: 'Model Context Protocol: Advanced topics',
+    },
+    summary: {
+      zh: '完成 Claude Academy 進階認證，涵蓋 Model Context Protocol（MCP）工具協議整合、進階上下文串接與系統協同實務。',
+      en: 'Completed Claude Academy advanced certification covering Model Context Protocol (MCP) tool integration and advanced context orchestration.',
+    },
+    format: 'certificate',
+    track: 'ai',
+    recipient: 'YuCheng Lai',
+    issuedDate: {
+      zh: '2026.12.11',
+      en: 'Dec 11, 2026',
+    },
+    issuedDateFull: {
+      zh: '2026 年 12 月 11 日',
+      en: 'December 11, 2026',
+    },
+    verifyUrl: 'https://academy.claude.com/verify/a1687fb49aedcf3e471e868a90aa7a25',
+    pdfSrc: './assets/certs/claude-mcp-advanced.pdf',
+    imageSrc: './assets/certs/claude-mcp-advanced.png',
+    imageWidth: 1600,
+    imageHeight: 1172,
+    imageAlt: {
+      zh: 'Claude Academy 完課證書：Model Context Protocol: Advanced topics，受頒者 YuCheng Lai',
+      en: 'Claude Academy course completion badge: Model Context Protocol: Advanced topics, presented to YuCheng Lai',
+    },
+    relatedProjectIds: ['dsh-threads-tools', 'agent-memory-architecture'],
+    keywords: [
+      'claude',
+      'anthropic',
+      'claude academy',
+      'mcp',
+      'model context protocol',
+      'advanced',
+      'protocol',
+      'cert',
+      'certification',
+      '證書',
+      '認證',
+    ],
+  },
+  {
+    id: 'openai-agents-workflows',
+    code: 'CRT-03',
+    issuer: {
+      zh: 'OpenAI Academy',
+      en: 'OpenAI Academy',
+    },
+    issuerKey: 'openai',
+    title: {
+      zh: 'AI Agents 與自動化工作流',
+      en: 'Agents and Workflows',
+    },
+    summary: {
+      zh: '取得 OpenAI Academy 官方認證徽章，涵蓋 AI Agents 任務編排、工具調用與自動化工作流設計核心原則。',
+      en: 'Earned OpenAI Academy official badge focused on AI Agents orchestration, tool execution, and automated workflow patterns.',
+    },
+    format: 'badge',
+    track: 'ai',
+    imageSrc: './assets/certs/openai-agents-workflows.png',
+    imageWidth: 400,
+    imageHeight: 400,
+    imageAlt: {
+      zh: 'OpenAI Academy 官方認證徽章：Agents and Workflows',
+      en: 'OpenAI Academy official badge: Agents and Workflows',
+    },
+    relatedProjectIds: ['dsh-threads-tools', 'agent-memory-architecture'],
+    keywords: [
+      'openai',
+      'openai academy',
+      'agents',
+      'workflows',
+      'automation',
+      'badge',
+      'cert',
+      'certification',
+      '徽章',
+      '證書',
+      '認證',
+      '工作流',
+    ],
+  },
+  {
+    id: 'openai-ai-foundations',
+    code: 'CRT-04',
+    issuer: {
+      zh: 'OpenAI Academy',
+      en: 'OpenAI Academy',
+    },
+    issuerKey: 'openai',
+    title: {
+      zh: 'AI 基礎核心概念',
+      en: 'AI Foundations',
+    },
+    summary: {
+      zh: '取得 OpenAI Academy 官方認證徽章，奠定現代生成式 AI 運作機制、提示工程與實務應用基礎。',
+      en: 'Earned OpenAI Academy official badge establishing core foundations of modern generative AI systems and applied prompting.',
+    },
+    format: 'badge',
+    track: 'ai',
+    imageSrc: './assets/certs/openai-ai-foundations.png',
+    imageWidth: 400,
+    imageHeight: 400,
+    imageAlt: {
+      zh: 'OpenAI Academy 官方認證徽章：AI Foundations',
+      en: 'OpenAI Academy official badge: AI Foundations',
+    },
+    relatedProjectIds: ['agent-memory-architecture', 'dsh-threads-tools'],
+    keywords: [
+      'openai',
+      'openai academy',
+      'ai foundations',
+      'foundations',
+      'llm',
+      'badge',
+      'cert',
+      'certification',
+      '徽章',
+      '證書',
+      '認證',
+      '基礎',
+    ],
+  },
+];
 

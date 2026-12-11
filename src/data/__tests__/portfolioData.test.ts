@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ABOUT_DATA,
+  CERTIFICATIONS,
   PROFILE,
   PROJECTS,
   RESUME_FILES,
@@ -41,6 +42,7 @@ describe('Portfolio Data Integrity & Privacy', () => {
     assertBilingualObject(SKILL_GROUPS, 'SKILL_GROUPS');
     assertBilingualObject(TIMELINE, 'TIMELINE');
     assertBilingualObject(RESUME_FILES, 'RESUME_FILES');
+    assertBilingualObject(CERTIFICATIONS, 'CERTIFICATIONS');
   });
 
   it('links every About CTA and Skill Group to valid Project IDs', () => {
@@ -59,6 +61,50 @@ describe('Portfolio Data Integrity & Privacy', () => {
         expect(validIds.has(pid), `skill ${group.id} -> ${pid}`).toBe(true);
       }
     }
+
+    for (const cert of CERTIFICATIONS) {
+      expect(cert.relatedProjectIds.length).toBeGreaterThan(0);
+      for (const pid of cert.relatedProjectIds) {
+        expect(validIds.has(pid), `cert ${cert.id} -> ${pid}`).toBe(true);
+      }
+    }
+  });
+
+  it('maintains factual, non-fabricated certification records and valid verify URLs', () => {
+    expect(CERTIFICATIONS).toHaveLength(4);
+    expect(CERTIFICATIONS.map((c) => c.code)).toEqual([
+      'CRT-01',
+      'CRT-02',
+      'CRT-03',
+      'CRT-04',
+    ]);
+    expect(new Set(CERTIFICATIONS.map((c) => c.id)).size).toBe(4);
+
+    for (const cert of CERTIFICATIONS) {
+      expect(cert.imageWidth).toBeGreaterThan(0);
+      expect(cert.imageHeight).toBeGreaterThan(0);
+
+      if (cert.verifyUrl !== undefined) {
+        expect(cert.verifyUrl.startsWith('https://')).toBe(true);
+        expect(() => new URL(cert.verifyUrl!)).not.toThrow();
+      }
+
+      if (cert.issuerKey === 'claude') {
+        expect(cert.format).toBe('certificate');
+        expect(cert.recipient).toBe('YuCheng Lai');
+        expect(cert.issuedDate).toBeDefined();
+        expect(cert.issuedDateFull).toBeDefined();
+        expect(cert.verifyUrl).toMatch(/^https:\/\/academy\.claude\.com\/verify\/[a-f0-9]{32}$/);
+        expect(cert.pdfSrc).toBeDefined();
+      } else if (cert.issuerKey === 'openai') {
+        expect(cert.format).toBe('badge');
+        expect(cert.recipient).toBeUndefined();
+        expect(cert.issuedDate).toBeUndefined();
+        expect(cert.issuedDateFull).toBeUndefined();
+        expect(cert.verifyUrl).toBeUndefined();
+        expect(cert.pdfSrc).toBeUndefined();
+      }
+    }
   });
 
   it('references existing local asset and resume PDF files in public/', () => {
@@ -66,6 +112,8 @@ describe('Portfolio Data Integrity & Privacy', () => {
       PROFILE.avatarUrl,
       ...RESUME_FILES.map((r) => r.href),
       ...PROJECTS.flatMap((p) => (p.visuals ?? []).map((v) => v.src)),
+      ...CERTIFICATIONS.map((c) => c.imageSrc),
+      ...CERTIFICATIONS.flatMap((c) => (c.pdfSrc ? [c.pdfSrc] : [])),
     ];
 
     for (const rel of localPaths) {
@@ -83,6 +131,7 @@ describe('Portfolio Data Integrity & Privacy', () => {
       SKILL_GROUPS,
       TIMELINE,
       RESUME_FILES,
+      CERTIFICATIONS,
       UI_COPY,
     });
 

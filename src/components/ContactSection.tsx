@@ -143,6 +143,12 @@ export function ContactSection({ locale, onShowToast }: ContactSectionProps) {
             <a href="#about">{pickText(UI_COPY.nav.about, locale)}</a>
             <a href="#experience">{pickText(UI_COPY.nav.experience, locale)}</a>
             <a href="#skills">{pickText(UI_COPY.nav.skills, locale)}</a>
+            <a
+              href="#certifications"
+              aria-label={locale === 'en' ? 'Certifications' : undefined}
+            >
+              {pickText(UI_COPY.nav.certifications, locale)}
+            </a>
             <a href="#projects">{pickText(UI_COPY.nav.projects, locale)}</a>
             <a href="#contact">{pickText(UI_COPY.nav.contact, locale)}</a>
             <a href="#top">Back to top ↑</a>

@@ -34,6 +34,13 @@ export function Header({ locale, onToggleLocale, onOpenSearch }: HeaderProps) {
         <a className="nav-link" href="#skills">
           {pickText(UI_COPY.nav.skills, locale)}
         </a>
+        <a
+          className="nav-link"
+          href="#certifications"
+          aria-label={locale === 'en' ? 'Certifications' : undefined}
+        >
+          {pickText(UI_COPY.nav.certifications, locale)}
+        </a>
         <a className="nav-link" href="#projects">
           {pickText(UI_COPY.nav.projects, locale)}
         </a>

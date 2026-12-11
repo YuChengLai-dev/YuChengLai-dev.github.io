@@ -7,6 +7,7 @@ import {
   useSpring,
 } from 'framer-motion';
 import { AboutSection } from '@/components/AboutSection';
+import { CertificationLightbox } from '@/components/CertificationLightbox';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ContactSection } from '@/components/ContactSection';
 import { ExperienceSection } from '@/components/ExperienceSection';
@@ -15,7 +16,7 @@ import { HeroSection } from '@/components/HeroSection';
 import { ProjectDetailDrawer } from '@/components/ProjectDetailDrawer';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { SkillsSection } from '@/components/SkillsSection';
-import { PROJECTS } from '@/data/portfolioData';
+import { CERTIFICATIONS, PROJECTS } from '@/data/portfolioData';
 import type { Locale, ProjectCategory, TrackMode } from '@/types/portfolio';
 
 const PROJECT_HASH_PREFIX = '#project/';
@@ -35,6 +36,7 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(() =>
     parseProjectHash(window.location.hash),
   );
+  const [activeCertId, setActiveCertId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -56,6 +58,7 @@ export function App() {
     const onHashChange = () => {
       const parsed = parseProjectHash(window.location.hash);
       if (parsed) {
+        setActiveCertId(null);
         setActiveProjectId(parsed);
       }
     };
@@ -69,6 +72,7 @@ export function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setActiveProjectId(null);
+        setActiveCertId(null);
         setSearchOpen((open) => !open);
       }
     };
@@ -99,6 +103,7 @@ export function App() {
 
   const handleOpenProject = useCallback((projectId: string) => {
     setSearchOpen(false);
+    setActiveCertId(null);
     setActiveProjectId(projectId);
     if (window.location.hash !== `${PROJECT_HASH_PREFIX}${projectId}`) {
       window.history.replaceState(
@@ -116,9 +121,30 @@ export function App() {
     }
   }, []);
 
+  const handleOpenCert = useCallback((certId: string) => {
+    setSearchOpen(false);
+    setActiveProjectId(null);
+    setActiveCertId(certId);
+  }, []);
+
+  const handleCloseCert = useCallback(() => {
+    setActiveCertId(null);
+  }, []);
+
+  const handleOpenSearch = useCallback(() => {
+    setActiveProjectId(null);
+    setActiveCertId(null);
+    setSearchOpen(true);
+  }, []);
+
   const activeProject = useMemo(
     () => PROJECTS.find((p) => p.id === activeProjectId) ?? null,
     [activeProjectId],
+  );
+
+  const activeCert = useMemo(
+    () => CERTIFICATIONS.find((c) => c.id === activeCertId) ?? null,
+    [activeCertId],
   );
 
   return (
@@ -145,7 +171,7 @@ export function App() {
         <Header
           locale={locale}
           onToggleLocale={handleToggleLocale}
-          onOpenSearch={() => setSearchOpen(true)}
+          onOpenSearch={handleOpenSearch}
         />
 
         <main>
@@ -153,6 +179,7 @@ export function App() {
             locale={locale}
             trackMode={trackMode}
             onSelectTrack={handleSelectTrack}
+            onOpenCert={handleOpenCert}
           />
 
           <AboutSection locale={locale} onOpenProject={handleOpenProject} />
@@ -163,6 +190,7 @@ export function App() {
             locale={locale}
             trackMode={trackMode}
             onOpenProject={handleOpenProject}
+            onOpenCert={handleOpenCert}
           />
 
           <ProjectsSection
@@ -183,11 +211,20 @@ export function App() {
         onSelectProject={handleOpenProject}
       />
 
+      <CertificationLightbox
+        cert={activeCert}
+        locale={locale}
+        onClose={handleCloseCert}
+        onSelectCert={handleOpenCert}
+        onOpenProject={handleOpenProject}
+      />
+
       <CommandPalette
         isOpen={searchOpen}
         locale={locale}
         onClose={() => setSearchOpen(false)}
         onOpenProject={handleOpenProject}
+        onOpenCert={handleOpenCert}
         onToggleLocale={handleToggleLocale}
         onShowToast={showToast}
       />

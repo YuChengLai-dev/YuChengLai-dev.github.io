@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { CredentialsShowcase } from '@/components/CredentialsShowcase';
 import { PROJECTS, SKILL_GROUPS, UI_COPY, pickText } from '@/data/portfolioData';
 import type { Locale, TrackMode } from '@/types/portfolio';
 
@@ -8,6 +9,7 @@ interface SkillsSectionProps {
   locale: Locale;
   trackMode: TrackMode;
   onOpenProject: (projectId: string) => void;
+  onOpenCert: (certId: string) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -16,6 +18,7 @@ export function SkillsSection({
   locale,
   trackMode,
   onOpenProject,
+  onOpenCert,
 }: SkillsSectionProps) {
   const prefersReduced = useReducedMotion();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
@@ -145,6 +148,12 @@ export function SkillsSection({
               );
             })}
           </div>
+
+          <CredentialsShowcase
+            locale={locale}
+            trackMode={trackMode}
+            onOpenCert={onOpenCert}
+          />
         </div>
       </div>
     </section>

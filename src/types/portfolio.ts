@@ -140,3 +140,29 @@ export interface AboutData {
   }>;
 }
 
+export type CertificationFormat = 'certificate' | 'badge';
+
+export type CertificationIssuerKey = 'claude' | 'openai';
+
+export interface CertificationItem {
+  id: string;
+  code: string;
+  issuer: LocalizedText;
+  issuerKey: CertificationIssuerKey;
+  title: LocalizedText;
+  summary: LocalizedText;
+  format: CertificationFormat;
+  track: TrackMode;
+  recipient?: string;
+  issuedDate?: LocalizedText;
+  issuedDateFull?: LocalizedText;
+  verifyUrl?: string;
+  pdfSrc?: string;
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: LocalizedText;
+  relatedProjectIds: string[];
+  keywords: string[];
+}
+

@@ -1,17 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import {
-  DESIGN_ARTWORK,
-  PROFILE,
-  UI_COPY,
-  pickText,
-} from '@/data/portfolioData';
+import { HeroCredentialDeck } from '@/components/HeroCredentialDeck';
+import { PROFILE, UI_COPY, pickText } from '@/data/portfolioData';
 import type { Locale, TrackMode } from '@/types/portfolio';
 
 interface HeroSectionProps {
   locale: Locale;
   trackMode: TrackMode;
   onSelectTrack: (track: TrackMode) => void;
+  onOpenCert: (certId: string) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -20,6 +17,7 @@ export function HeroSection({
   locale,
   trackMode,
   onSelectTrack,
+  onOpenCert,
 }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
 
@@ -123,16 +121,11 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        <div className="hero-sculpture-well">
-          <motion.img
-            className="hero-sculpture-img"
-            src={DESIGN_ARTWORK.heroSculpture}
-            alt="Frosted translucent architectural glass polygons"
-            initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 0.9, scale: 1 }}
-            transition={{ duration: 0.9, ease: EASE_OUT }}
-          />
-        </div>
+        <HeroCredentialDeck
+          locale={locale}
+          trackMode={trackMode}
+          onOpenCert={onOpenCert}
+        />
       </div>
     </section>
   );
