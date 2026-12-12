@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Python Multi-Asset 4-Layer Quantitative Optimization Pipeline">
+  <defs>
+    <pattern id="dots3" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#292c28" fill-opacity="0.09" />
+    </pattern>
+    <radialGradient id="g3" cx="80%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#a8b9b5" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#f6f5f2" stop-opacity="0" />
+    </radialGradient>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#739991" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#f6f5f2" />
+  <rect width="960" height="600" fill="url(#dots3)" />
+  <rect width="960" height="600" fill="url(#g3)" />
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="IBM Plex Mono, monospace" font-size="12" fill="#739991" letter-spacing="1.2">PRJ-03 / QUANTITATIVE PORTFOLIO PIPELINE</text>
+  <text x="44" y="78" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="#292c28">Python 26 檔多資產四層管線與兩階段最大夏普最佳化</text>
+  <line x1="44" y1="96" x2="916" y2="96" stroke="#686963" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Top 4-Layer Pipeline -->
+  <rect x="44" y="124" width="196" height="148" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.3" />
+  <text x="60" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">LAYER 01</text>
+  <text x="60" y="176" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="15.5" font-weight="600" fill="#292c28">資料擷取與對齊</text>
+  <text x="60" y="202" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 自動抓取 26 檔資產</text>
+  <text x="60" y="224" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 多層欄位結構清洗</text>
+  <text x="60" y="246" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 跨市場交易日對齊</text>
+
+  <line x1="240" y1="198" x2="266" y2="198" stroke="#739991" stroke-width="2" marker-end="url(#arr3)" />
+
+  <rect x="272" y="124" width="196" height="148" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.3" />
+  <text x="288" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">LAYER 02</text>
+  <text x="288" y="176" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="15.5" font-weight="600" fill="#292c28">7 賽道互斥去重</text>
+  <text x="288" y="202" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 依屬性劃分 7 大賽道</text>
+  <text x="288" y="224" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 「越窄定義優先」規則</text>
+  <text x="288" y="246" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#739991">• 零重複計權守恆檢核</text>
+
+  <line x1="468" y1="198" x2="494" y2="198" stroke="#739991" stroke-width="2" marker-end="url(#arr3)" />
+
+  <rect x="500" y="124" width="196" height="148" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.3" />
+  <text x="516" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">LAYER 03</text>
+  <text x="516" y="176" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="15.5" font-weight="600" fill="#292c28">週頻複合與 Rf 同步</text>
+  <text x="516" y="202" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 日報酬複合成週報酬</text>
+  <text x="516" y="224" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 年化無風險利率換算</text>
+  <text x="516" y="246" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 統一超額報酬口徑</text>
+
+  <line x1="696" y1="198" x2="722" y2="198" stroke="#739991" stroke-width="2" marker-end="url(#arr3)" />
+
+  <rect x="728" y="124" width="188" height="148" rx="14" fill="#ffffff" fill-opacity="0.95" stroke="#739991" stroke-width="1.6" />
+  <text x="744" y="150" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">LAYER 04</text>
+  <text x="744" y="176" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="15.5" font-weight="600" fill="#292c28">兩階段最佳化求解</text>
+  <text x="744" y="202" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 權重下限防過度集中</text>
+  <text x="744" y="224" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">• 聚類降維 3 群二次求解</text>
+  <text x="744" y="246" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#739991">• 無解降級 Min-Variance</text>
+
+  <!-- Bottom Left: Efficient Frontier & Fallback Plot -->
+  <rect x="44" y="302" width="460" height="258" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.28" />
+  <text x="68" y="332" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">CONSTRAINED EFFICIENT FRONTIER &amp; FALLBACK</text>
+
+  <!-- Axes -->
+  <line x1="94" y1="514" x2="470" y2="514" stroke="#686963" stroke-width="1.2" />
+  <line x1="94" y1="354" x2="94" y2="514" stroke="#686963" stroke-width="1.2" />
+  <text x="470" y="534" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">Portfolio Volatility (σ)</text>
+  <text x="86" y="366" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">E[R]</text>
+
+  <!-- Capital Allocation Line (True Tangent at x=263, y=388) -->
+  <line x1="94" y1="435" x2="430" y2="342" stroke="#739991" stroke-opacity="0.7" stroke-width="1.6" stroke-dasharray="5 4" />
+  <circle cx="94" cy="435" r="3.5" fill="#686963" />
+  <text x="102" y="431" font-family="IBM Plex Mono, monospace" font-size="10" fill="#686963">Rf (weekly)</text>
+
+  <!-- Efficient Frontier Curve -->
+  <path d="M 196 498 C 148 476, 152 434, 212 406 C 276 378, 360 368, 444 360" fill="none" stroke="#292c28" stroke-width="2.5" />
+
+  <!-- Min Variance Point -->
+  <circle cx="164" cy="456" r="7" fill="#ffffff" stroke="#292c28" stroke-width="2.5" />
+  <rect x="182" y="458" width="166" height="38" rx="8" fill="#eae8e5" />
+  <text x="192" y="474" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#292c28">Min-Variance Fallback</text>
+  <text x="192" y="489" font-family="Noto Sans TC, sans-serif" font-size="10.5" fill="#686963">無可行解時自動啟用</text>
+
+  <!-- Max Sharpe Point (Exact Tangent Point) -->
+  <circle cx="263" cy="388" r="7.5" fill="#739991" stroke="#ffffff" stroke-width="2.5" />
+  <rect x="282" y="396" width="174" height="38" rx="8" fill="#eef4f2" stroke="#739991" stroke-opacity="0.65" />
+  <text x="292" y="412" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#292c28">2-Stage Max Sharpe ★</text>
+  <text x="292" y="427" font-family="Noto Sans TC, sans-serif" font-size="10.5" fill="#30342f">權重下限約束 + 歸一化</text>
+
+  <!-- Bottom Right: Dimensionality Funnel -->
+  <rect x="524" y="302" width="392" height="258" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#686963" stroke-opacity="0.28" />
+  <text x="548" y="332" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">HIERARCHICAL DIMENSIONALITY COMPRESSION</text>
+
+  <rect x="548" y="352" width="344" height="38" rx="9" fill="#eae8e5" />
+  <text x="564" y="376" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="13.5" font-weight="600" fill="#292c28">26 檔原始跨類別資產</text>
+  <text x="876" y="375" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">HIGH COV NOISE</text>
+
+  <line x1="720" y1="390" x2="720" y2="408" stroke="#739991" stroke-width="1.8" marker-end="url(#arr3)" />
+
+  <rect x="582" y="414" width="276" height="38" rx="9" fill="#a8b9b5" fill-opacity="0.28" />
+  <text x="598" y="438" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="13.5" font-weight="600" fill="#292c28">7 個互斥賽道（Stage 1 最佳化）</text>
+
+  <line x1="720" y1="452" x2="720" y2="470" stroke="#739991" stroke-width="1.8" marker-end="url(#arr3)" />
+
+  <rect x="618" y="476" width="204" height="38" rx="9" fill="#739991" />
+  <text x="720" y="500" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">3 特徵聚類群（Stage 2）</text>
+
+  <text x="720" y="542" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">Final Normalized Allocation · Σw = 1.00</text>
+</svg>

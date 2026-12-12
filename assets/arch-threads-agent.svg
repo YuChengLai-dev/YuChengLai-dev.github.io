@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="dsh-threads-tools Autonomous AI Agent Architecture Diagram">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#292c28" fill-opacity="0.09" />
+    </pattern>
+    <radialGradient id="sageGlow" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#a8b9b5" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#f6f5f2" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="coolGlow" cx="15%" cy="90%" r="50%">
+      <stop offset="0%" stop-color="#a3a7ad" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f6f5f2" stop-opacity="0" />
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#739991" />
+    </marker>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#686963" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#f6f5f2" />
+  <rect width="960" height="600" fill="url(#dots)" />
+  <rect width="960" height="600" fill="url(#sageGlow)" />
+  <rect width="960" height="600" fill="url(#coolGlow)" />
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="IBM Plex Mono, monospace" font-size="12" fill="#739991" letter-spacing="1.2">PRJ-01 / AUTONOMOUS AGENT ARCHITECTURE</text>
+  <text x="44" y="78" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="#292c28">Threads 自主型 AI Agent 系統閉環（dsh-threads-tools）</text>
+  <line x1="44" y1="96" x2="916" y2="96" stroke="#686963" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Step 1 -->
+  <rect x="44" y="132" width="196" height="172" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#686963" stroke-opacity="0.3" />
+  <rect x="60" y="148" width="40" height="22" rx="6" fill="#739991" fill-opacity="0.18" />
+  <text x="80" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#292c28">01</text>
+  <text x="60" y="196" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">DeepSeek Harness</text>
+  <text x="60" y="218" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">決策引擎與精簡上下文</text>
+  <line x1="60" y1="234" x2="224" y2="234" stroke="#686963" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="60" y="256" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 注入人設偏好權重</text>
+  <text x="60" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 合併高頻查詢路徑</text>
+  <text x="60" y="294" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">→ 減少 31–38% 呼叫</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="240" y1="218" x2="266" y2="218" stroke="#739991" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 2 -->
+  <rect x="272" y="132" width="196" height="172" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#739991" stroke-width="1.5" />
+  <rect x="288" y="148" width="40" height="22" rx="6" fill="#739991" />
+  <text x="308" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">02</text>
+  <text x="288" y="196" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">7 Playwright Tools</text>
+  <text x="288" y="218" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">Node.js 原子工具插件層</text>
+  <line x1="288" y1="234" x2="452" y2="234" stroke="#686963" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="288" y="256" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 瀏覽 / 發文 / 留言 / 回覆</text>
+  <text x="288" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• DOM 狀態操作回執</text>
+  <text x="288" y="294" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">• 超時自動錯誤恢復</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="468" y1="218" x2="494" y2="218" stroke="#739991" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 3 -->
+  <rect x="500" y="132" width="196" height="172" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#686963" stroke-opacity="0.3" />
+  <rect x="516" y="148" width="40" height="22" rx="6" fill="#739991" fill-opacity="0.18" />
+  <text x="536" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#292c28">03</text>
+  <text x="516" y="196" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">Safety &amp; CI Gate</text>
+  <text x="516" y="218" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">四層防呆與品質檢核</text>
+  <line x1="516" y1="234" x2="680" y2="234" stroke="#686963" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="516" y="256" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 防重複回覆索引</text>
+  <text x="516" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 每日互動額度上限</text>
+  <text x="516" y="294" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">• 18 Unit Tests + CI</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="696" y1="218" x2="722" y2="218" stroke="#739991" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 4 -->
+  <rect x="728" y="132" width="188" height="172" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#686963" stroke-opacity="0.3" />
+  <rect x="744" y="148" width="40" height="22" rx="6" fill="#739991" fill-opacity="0.18" />
+  <text x="764" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#292c28">04</text>
+  <text x="744" y="196" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="16" font-weight="600" fill="#292c28">Persona Evolution</text>
+  <text x="744" y="218" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="12.5" fill="#686963">長期記憶回饋演化</text>
+  <line x1="744" y1="234" x2="900" y2="234" stroke="#686963" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="744" y="256" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 回收觀看 / 按讚數據</text>
+  <text x="744" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">• 動態調整互動權重</text>
+  <text x="744" y="294" font-family="IBM Plex Mono, monospace" font-size="11" fill="#739991">• 防極端貼文人設漂移</text>
+
+  <!-- Feedback Loop Arrow -->
+  <path d="M 822 304 L 822 338 Q 822 350 810 350 L 154 350 Q 142 350 142 338 L 142 312" fill="none" stroke="#686963" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowInk)" />
+  <rect x="372" y="338" width="216" height="24" rx="12" fill="#eae8e5" stroke="#686963" stroke-opacity="0.3" />
+  <text x="480" y="354" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#30342f">LIVE FEEDBACK → MEMORY UPDATE</text>
+
+  <!-- Bottom Left: Request Optimization Chart -->
+  <rect x="44" y="388" width="440" height="172" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#686963" stroke-opacity="0.26" />
+  <text x="68" y="418" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">BENCHMARK · PER-REPLY MODEL REQUESTS</text>
+  <rect x="372" y="401" width="90" height="24" rx="6" fill="#739991" fill-opacity="0.16" />
+  <text x="417" y="417" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#292c28">-31% ~ -38%</text>
+
+  <text x="68" y="454" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="13" fill="#686963">優化前基準（14.9 次 / 回覆）</text>
+  <rect x="68" y="464" width="388" height="16" rx="8" fill="#eae8e5" />
+  <rect x="68" y="464" width="388" height="16" rx="8" fill="#a3a7ad" />
+
+  <text x="68" y="508" font-family="Plus Jakarta Sans, Noto Sans TC, sans-serif" font-size="13" font-weight="600" fill="#292c28">優化後實測（9.3–10.3 次 / 回覆）</text>
+  <rect x="68" y="518" width="388" height="16" rx="8" fill="#eae8e5" />
+  <rect x="68" y="518" width="252" height="16" rx="8" fill="#739991" />
+
+  <!-- Bottom Right: Live Production Metrics -->
+  <rect x="504" y="388" width="412" height="172" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#686963" stroke-opacity="0.26" />
+  <text x="528" y="418" font-family="IBM Plex Mono, monospace" font-size="11" fill="#686963">PRODUCTION VALIDATION · 3 DAYS LIVE</text>
+
+  <rect x="528" y="438" width="114" height="100" rx="10" fill="#eae8e5" fill-opacity="0.65" />
+  <text x="542" y="478" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="600" fill="#739991">5.5萬</text>
+  <text x="542" y="504" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#30342f">3 天累積觀看</text>
+  <text x="542" y="522" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">Total Views</text>
+
+  <rect x="654" y="438" width="114" height="100" rx="10" fill="#eae8e5" fill-opacity="0.65" />
+  <text x="668" y="478" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="600" fill="#292c28">1.5萬</text>
+  <text x="668" y="504" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#30342f">不重複瀏覽者</text>
+  <text x="668" y="522" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#686963">Unique Users</text>
+
+  <rect x="780" y="438" width="114" height="100" rx="10" fill="#eae8e5" fill-opacity="0.65" />
+  <text x="794" y="478" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="600" fill="#292c28">1.78萬</text>
+  <text x="794" y="504" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#30342f">單篇最高觀看</text>
+  <text x="794" y="522" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#739991">523 Likes</text>
+</svg>
