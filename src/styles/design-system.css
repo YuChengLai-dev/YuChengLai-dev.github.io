@@ -427,7 +427,7 @@ a:focus-visible,
   -webkit-user-drag: none;
 }
 
-/* Hero Architectural Stepped Folio Deck (Cover + 4 AI Credentials) */
+/* Hero Architectural Stepped Folio Deck (Cover + AI Credentials) */
 .hero-folio-wrap {
   width: 100%;
   min-width: 0;
@@ -1543,10 +1543,16 @@ a:focus-visible,
 
 .credential-card-motion {
   display: flex;
+  min-width: 0;
+}
+
+.credential-card-motion.is-featured {
+  grid-column: 1 / -1;
 }
 
 .credential-card {
   width: 100%;
+  min-width: 0;
   border-radius: 12px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.34);
@@ -1595,6 +1601,13 @@ a:focus-visible,
   align-items: center;
   justify-content: center;
   padding: 9px;
+}
+
+.credential-card.is-featured .credential-mat {
+  flex: 0 0 208px;
+  width: 208px;
+  min-height: 152px;
+  padding: 10px;
 }
 
 .credential-mat.is-certificate img {
@@ -1678,6 +1691,10 @@ a:focus-visible,
   gap: 6px;
 }
 
+.credential-card.is-featured .credential-footer {
+  padding: 14px 18px;
+}
+
 .credential-meta-row {
   display: flex;
   align-items: center;
@@ -1705,11 +1722,27 @@ a:focus-visible,
   flex-shrink: 0;
 }
 
+.credential-latest-tag {
+  color: #3f635c;
+  font-weight: 600;
+}
+
 .credential-title {
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
   color: var(--ink);
+}
+
+.credential-summary {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
+  max-width: 66ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .credential-actions {
@@ -2949,6 +2982,13 @@ a:focus-visible,
     padding: 8px;
   }
 
+  .credential-card.is-featured .credential-mat {
+    flex: 0 0 176px;
+    width: 176px;
+    min-height: 132px;
+    padding: 9px;
+  }
+
   .ledger-row {
     grid-template-columns: 96px minmax(0, 1fr);
   }
@@ -3073,8 +3113,23 @@ a:focus-visible,
 
 @media (max-width: 860px) {
   .credentials-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  .credential-card-motion.is-featured {
+    grid-column: auto;
+  }
+
+  .credential-card.is-featured .credential-mat {
+    flex: 0 0 144px;
+    width: 144px;
+    min-height: 122px;
+    padding: 8px;
+  }
+
+  .credential-card.is-featured .credential-footer {
+    padding: 12px 14px;
   }
 }
 
@@ -3188,7 +3243,8 @@ a:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .credential-mat {
+  .credential-mat,
+  .credential-card.is-featured .credential-mat {
     flex: 0 0 108px;
     width: 108px;
     min-height: 96px;
@@ -3199,7 +3255,8 @@ a:focus-visible,
     max-height: 68px;
   }
 
-  .credential-footer {
+  .credential-footer,
+  .credential-card.is-featured .credential-footer {
     padding: 10px 12px;
   }
 
@@ -3211,6 +3268,11 @@ a:focus-visible,
   .credential-title {
     font-size: 13.5px;
     line-height: 19px;
+  }
+
+  .credential-summary,
+  .credential-latest-tag {
+    display: none;
   }
 
   .cert-lightbox-overlay {

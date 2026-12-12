@@ -92,12 +92,12 @@ export const UI_COPY = {
       en: 'Hero architectural sculpture and official AI credentials folio deck',
     },
     coverStatus: {
-      zh: '00 / COVER · 4 項 AI 認證',
-      en: '00 / COVER · 4 CREDENTIALS',
+      zh: '00 / COVER · {count} 項 AI 認證',
+      en: '00 / COVER · {count} CREDENTIALS',
     },
     coverOpenAria: {
-      zh: '點擊或左滑翻開 4 項官方 AI 專業認證',
-      en: 'Click or swipe left to browse 4 official AI credentials',
+      zh: '點擊或左滑翻開 {count} 項官方 AI 專業認證',
+      en: 'Click or swipe left to browse {count} official AI credentials',
     },
     certInspectHint: {
       zh: '點擊檢視詳情',
@@ -185,6 +185,10 @@ export const UI_COPY = {
     quantDimmedHint: {
       zh: '財務量化視角下 AI 認證柔和降調顯示，移入或點擊仍可完整檢視',
       en: 'Quant Finance view active — AI credentials softly dimmed; hover or click to inspect',
+    },
+    latestBadge: {
+      zh: '最新',
+      en: 'LATEST',
     },
     badgeLabel: {
       zh: 'OFFICIAL BADGE',
@@ -1360,8 +1364,62 @@ export const ABOUT_DATA: AboutData = {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: 'claude-human-agent-teams',
+    id: 'claude-ai-fluency',
     code: 'CRT-01',
+    issuer: {
+      zh: 'Claude Academy',
+      en: 'Claude Academy',
+    },
+    issuerKey: 'claude',
+    title: {
+      zh: 'AI 素養：核心框架與方法論基礎',
+      en: 'AI Fluency: Framework and foundations',
+    },
+    summary: {
+      zh: '完成 Claude Academy 系統化認證，掌握 AI 協作核心框架、任務拆解評估與負責任實務落地基礎。',
+      en: 'Completed Claude Academy certification covering the core AI Fluency framework, structured collaboration, and responsible applied foundations.',
+    },
+    format: 'certificate',
+    track: 'ai',
+    recipient: 'YuCheng Lai',
+    issuedDate: {
+      zh: '2026.12.12',
+      en: 'Dec 12, 2026',
+    },
+    issuedDateFull: {
+      zh: '2026 年 12 月 12 日',
+      en: 'December 12, 2026',
+    },
+    verifyUrl: 'https://academy.claude.com/verify/619b07180061d208e01dbc4c69306367',
+    pdfSrc: './assets/certs/claude-ai-fluency.pdf',
+    imageSrc: './assets/certs/claude-ai-fluency.png',
+    imageWidth: 1600,
+    imageHeight: 1172,
+    imageAlt: {
+      zh: 'Claude Academy 完課證書：AI Fluency: Framework and foundations，受頒者 YuCheng Lai',
+      en: 'Claude Academy course completion badge: AI Fluency: Framework and foundations, presented to YuCheng Lai',
+    },
+    relatedProjectIds: ['agent-memory-architecture', 'dsh-threads-tools'],
+    keywords: [
+      'claude',
+      'anthropic',
+      'claude academy',
+      'ai fluency',
+      'fluency',
+      'framework',
+      'foundations',
+      'cert',
+      'certification',
+      'certificate',
+      '證書',
+      '認證',
+      'ai 素養',
+      '框架',
+    ],
+  },
+  {
+    id: 'claude-human-agent-teams',
+    code: 'CRT-02',
     issuer: {
       zh: 'Claude Academy',
       en: 'Claude Academy',
@@ -1413,7 +1471,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'claude-mcp-advanced',
-    code: 'CRT-02',
+    code: 'CRT-03',
     issuer: {
       zh: 'Claude Academy',
       en: 'Claude Academy',
@@ -1464,7 +1522,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'openai-agents-workflows',
-    code: 'CRT-03',
+    code: 'CRT-04',
     issuer: {
       zh: 'OpenAI Academy',
       en: 'OpenAI Academy',
@@ -1505,7 +1563,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'openai-ai-foundations',
-    code: 'CRT-04',
+    code: 'CRT-05',
     issuer: {
       zh: 'OpenAI Academy',
       en: 'OpenAI Academy',

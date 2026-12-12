@@ -71,14 +71,19 @@ describe('Portfolio Data Integrity & Privacy', () => {
   });
 
   it('maintains factual, non-fabricated certification records and valid verify URLs', () => {
-    expect(CERTIFICATIONS).toHaveLength(4);
-    expect(CERTIFICATIONS.map((c) => c.code)).toEqual([
-      'CRT-01',
-      'CRT-02',
-      'CRT-03',
-      'CRT-04',
-    ]);
-    expect(new Set(CERTIFICATIONS.map((c) => c.id)).size).toBe(4);
+    expect(CERTIFICATIONS).toHaveLength(5);
+    expect(CERTIFICATIONS.map((c) => c.code)).toEqual(
+      CERTIFICATIONS.map((_, idx) => `CRT-${String(idx + 1).padStart(2, '0')}`),
+    );
+    expect(new Set(CERTIFICATIONS.map((c) => c.id)).size).toBe(
+      CERTIFICATIONS.length,
+    );
+
+    // Ensure Hero Deck status / aria copy uses dynamic {count} placeholder instead of hardcoded digits
+    expect(UI_COPY.heroDeck.coverStatus.zh).toContain('{count}');
+    expect(UI_COPY.heroDeck.coverStatus.en).toContain('{count}');
+    expect(UI_COPY.heroDeck.coverOpenAria.zh).toContain('{count}');
+    expect(UI_COPY.heroDeck.coverOpenAria.en).toContain('{count}');
 
     for (const cert of CERTIFICATIONS) {
       expect(cert.imageWidth).toBeGreaterThan(0);

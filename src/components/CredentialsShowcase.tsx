@@ -18,6 +18,8 @@ export function CredentialsShowcase({
 }: CredentialsShowcaseProps) {
   const prefersReduced = useReducedMotion();
   const isQuantTrack = trackMode === 'quant';
+  const hasFeaturedLead =
+    CERTIFICATIONS.length % 2 === 1 && CERTIFICATIONS.length > 1;
 
   return (
     <div className="credentials-wrap" id="certifications">
@@ -47,11 +49,12 @@ export function CredentialsShowcase({
             cert.track !== 'all' &&
             cert.track !== trackMode;
           const isCert = cert.format === 'certificate';
+          const isFeatured = hasFeaturedLead && idx === 0;
 
           return (
             <motion.div
               key={cert.id}
-              className="credential-card-motion"
+              className={`credential-card-motion${isFeatured ? ' is-featured' : ''}`}
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -62,7 +65,9 @@ export function CredentialsShowcase({
               }}
             >
               <article
-                className={`credential-card${dimmed ? ' is-dimmed' : ''}`}
+                className={`credential-card${dimmed ? ' is-dimmed' : ''}${
+                  isFeatured ? ' is-featured' : ''
+                }`}
               >
                 <button
                   type="button"
@@ -92,15 +97,35 @@ export function CredentialsShowcase({
                       {cert.code} · {pickText(cert.issuer, locale)}
                     </span>
                     <span className="credential-date">
-                      {cert.issuedDate
-                        ? pickText(cert.issuedDate, locale)
-                        : pickText(UI_COPY.credentials.badgeShort, locale)}
+                      {cert.issuedDate ? (
+                        isFeatured ? (
+                          <>
+                            <span className="credential-latest-tag">
+                              {pickText(UI_COPY.credentials.latestBadge, locale)}
+                              <span className="credential-latest-sep" aria-hidden="true">
+                                {' · '}
+                              </span>
+                            </span>
+                            {pickText(cert.issuedDate, locale)}
+                          </>
+                        ) : (
+                          pickText(cert.issuedDate, locale)
+                        )
+                      ) : (
+                        pickText(UI_COPY.credentials.badgeShort, locale)
+                      )}
                     </span>
                   </div>
 
                   <h4 className="credential-title">
                     {pickText(cert.title, locale)}
                   </h4>
+
+                  {isFeatured && (
+                    <p className="credential-summary">
+                      {pickText(cert.summary, locale)}
+                    </p>
+                  )}
 
                   <div className="credential-actions">
                     {cert.verifyUrl ? (

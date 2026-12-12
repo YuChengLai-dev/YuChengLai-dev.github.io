@@ -199,11 +199,16 @@ export function HeroCredentialDeck({
     }
   };
 
+  const certCount = String(CERTIFICATIONS.length);
   const statusText = activeCert
     ? `${String(activeIndex).padStart(2, '0')} / ${String(
         CERTIFICATIONS.length,
       ).padStart(2, '0')} · ${activeCert.code} · ${activeCert.issuer.en.toUpperCase()}`
-    : pickText(UI_COPY.heroDeck.coverStatus, locale);
+    : pickText(UI_COPY.heroDeck.coverStatus, locale).replace('{count}', certCount);
+  const coverOpenAriaText = pickText(
+    UI_COPY.heroDeck.coverOpenAria,
+    locale,
+  ).replace('{count}', certCount);
 
   const isQuantCover = trackMode === 'quant' && activeIndex === 0;
 
@@ -237,7 +242,7 @@ export function HeroCredentialDeck({
                     UI_COPY.heroDeck.certInspectHint,
                     locale,
                   )}`
-                : pickText(UI_COPY.heroDeck.coverOpenAria, locale)
+                : coverOpenAriaText
             }
             drag={prefersReduced ? false : 'x'}
             dragConstraints={{ left: 0, right: 0 }}
